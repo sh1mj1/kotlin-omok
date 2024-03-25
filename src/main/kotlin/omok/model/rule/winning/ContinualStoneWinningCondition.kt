@@ -5,8 +5,9 @@ import omok.model.Position
 import omok.model.rule.ExactOverline
 import omok.model.rule.RuleAdapter
 
-class ContinualStoneWinningCondition(private val continualStonesCount: Int, private val exactOverline: ExactOverline) {
-    fun isWin(
+class ContinualStoneWinningCondition(private val continualStonesCount: Int, private val exactOverline: ExactOverline) :
+    WinningCondition {
+    override fun isWin(
         board: Board,
         position: Position,
     ): Boolean {

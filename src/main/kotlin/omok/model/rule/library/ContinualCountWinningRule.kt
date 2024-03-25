@@ -9,7 +9,7 @@ class ContinualCountWinningRule(
     override fun abide(
         board: List<List<Int>>,
         position: Pair<Int, Int>,
-    ): Boolean = directions.map { direction -> checkWhiteWin(board, position, direction) }.contains(true)
+    ): Boolean = directions.any { direction -> checkWhiteWin(board, position, direction) }
 
     private fun checkWhiteWin(
         board: List<List<Int>>,
@@ -21,7 +21,7 @@ class ContinualCountWinningRule(
         val (stone2, blink2) = search(board, position, direction)
 
         return when {
-            blink1 + blink2 == 0 && exactOverline.map(continualCount, stone1 + stone2 + 1) -> true
+            blink1 + blink2 == 0 && exactOverline.map(stone1 + stone2 + 1, continualCount) -> true
             else -> false
         }
     }
