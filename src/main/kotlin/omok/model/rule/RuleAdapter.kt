@@ -3,7 +3,7 @@ package omok.model.rule
 import omok.model.Board
 import omok.model.Position
 import omok.model.Stone
-import omok.model.rule.library.ExactContinualCountWinningRule
+import omok.model.rule.library.ContinualCountWinningRule
 import omok.model.rule.library.FourFourRule
 import omok.model.rule.library.OverlineRule
 import omok.model.rule.library.ThreeThreeRule
@@ -34,8 +34,9 @@ object RuleAdapter {
         board: Board,
         position: Position,
         continualStonesCount: Int,
+        exactOverline: ExactOverline,
     ): Boolean {
-        return ExactContinualCountWinningRule(continualStonesCount).abide(board.convert(), position.convert())
+        return ContinualCountWinningRule(continualStonesCount, exactOverline).abide(board.convert(), position.convert())
     }
 
     private fun Board.convert(): List<List<Int>> {

@@ -1,7 +1,10 @@
 package omok.model.rule.library
 
-class ExactContinualCountWinningRule(
+import omok.model.rule.ExactOverline
+
+class ContinualCountWinningRule(
     private val continualCount: Int,
+    private val exactOverline: ExactOverline,
 ) : OmokRule() {
     override fun abide(
         board: List<List<Int>>,
@@ -18,7 +21,7 @@ class ExactContinualCountWinningRule(
         val (stone2, blink2) = search(board, position, direction)
 
         return when {
-            blink1 + blink2 == 0 && stone1 + stone2 + 1 == continualCount -> true
+            blink1 + blink2 == 0 && exactOverline.map(continualCount, stone1 + stone2 + 1) -> true
             else -> false
         }
     }
